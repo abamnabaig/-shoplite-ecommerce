@@ -1,0 +1,1 @@
+require('dotenv').config();const fs=require('fs'),{pool}=require('../config/db');(async()=>{try{await pool.query(fs.readFileSync(__dirname+'/../db/schema.sql','utf8'));console.log('Schema ready')}catch(e){console.error(e.message);process.exitCode=1}finally{await pool.end()}})();

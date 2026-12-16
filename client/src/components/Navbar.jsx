@@ -1,0 +1,1 @@
+import{Link}from'react-router-dom';import{useSelector}from'react-redux';import{selectCartCount}from'../features/cart/cartSlice';export default function Navbar(){let n=useSelector(selectCartCount);return <header className="nav"><Link className="brand" to="/">ShopLite<span>.</span></Link><nav><Link to="/">Shop</Link><Link to="/cart">Cart <b>{n}</b></Link></nav></header>}

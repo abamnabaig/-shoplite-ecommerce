@@ -1,0 +1,77 @@
+@base=http://localhost:5000
+### List
+GET {{base}}/api/products?page=1&limit=8
+### Search/filter
+GET {{base}}/api/products?search=shoe&category=clothing&minPrice=500&maxPrice=7000
+### Sort/page
+GET {{base}}/api/products?sort=-price&page=2&limit=8
+### One product
+GET {{base}}/api/products/1
+### Categories
+GET {{base}}/api/categories
+### Create
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"title":"Sample Book","description":"Example","price":1200,"category":"books","image":"https://example.com/book.jpg","stock":5,"rating":4.2}
+### Invalid body
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"title":"x","price":-2,"category":"other","image":"bad","stock":-1}
+### Update
+PUT {{base}}/api/products/1
+Content-Type: application/json
+
+{"title":"Updated Headphones","description":"Updated","price":3500,"category":"electronics","image":"https://example.com/item.jpg","stock":10,"rating":4.5}
+### Delete
+DELETE {{base}}/api/products/30
+
+
+### POST - Add a new product
+POST http://localhost:5000/api/products
+Content-Type: application/json
+
+{
+  "title": "Aesthetic Desk Lamp",
+  "description": "A modern lamp for a study desk.",
+  "price": 2200,
+  "category": "home",
+  "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
+  "stock": 10,
+  "rating": 4.5
+}
+
+
+### PUT - Update the new product
+PUT http://localhost:5000/api/products/31
+Content-Type: application/json
+
+{
+  "title": "Premium Aesthetic Desk Lamp",
+  "description": "An updated modern lamp for study spaces.",
+  "price": 2500,
+  "category": "home",
+  "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
+  "stock": 15,
+  "rating": 4.8
+}
+
+### DELETE - Remove the test product
+DELETE http://localhost:5000/api/products/31
+
+### Search products
+GET http://localhost:5000/api/products?search=phone
+
+### Filter products by category
+GET http://localhost:5000/api/products?category=electronics
+
+
+### Filter products by price
+GET http://localhost:5000/api/products?minPrice=500&maxPrice=3000
+
+### Get all categories
+GET http://localhost:5000/api/categories
+
+### Test 400 - Invalid product ID
+GET http://localhost:5000/api/products/abc

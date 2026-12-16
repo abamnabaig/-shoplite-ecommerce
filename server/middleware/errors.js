@@ -1,0 +1,2 @@
+exports.notFound=(req,res)=>res.status(404).json({success:false,message:'Route not found',errors:[]});
+exports.handler=(err,req,res,next)=>{console.error(err);if(err.code==='23514'||err.code==='23502')return res.status(400).json({success:false,message:'Database constraint validation failed',errors:[{field:'product',message:err.detail||err.message}]});res.status(500).json({success:false,message:'Internal server error',errors:[]})};

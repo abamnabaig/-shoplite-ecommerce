@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/productController'),v=require('../middleware/validateProduct');r.get('/',c.list);r.get('/:id',c.id,c.one);r.post('/',v,c.create);r.put('/:id',c.id,v,c.update);r.delete('/:id',c.id,c.remove);module.exports=r;

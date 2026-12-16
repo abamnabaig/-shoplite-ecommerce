@@ -1,0 +1,1 @@
+import api from './client';export async function getProducts(params,signal){return (await api.get('/products',{params,signal})).data}export async function getProductById(id,signal){return (await api.get('/products/'+id,{signal})).data.data}export async function getCategories(signal){return (await api.get('/categories',{signal})).data.data}
